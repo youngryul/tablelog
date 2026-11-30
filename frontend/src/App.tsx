@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import { BottomNavigation } from './components/layout/BottomNavigation'
 import { Sidebar } from './components/layout/Sidebar'
+import { StarrySky } from './components/ui/StarrySky'
 import { MapPage } from './pages/MapPage'
 import { PlaceDetailPage } from './pages/PlaceDetailPage'
 import { MemoryWritePage } from './pages/MemoryWritePage'
@@ -14,9 +15,10 @@ import { useAuthStore } from './store/authStore'
 
 function AppLayout() {
   return (
-    <div className="md:flex md:min-h-screen">
+    <div className="relative min-h-screen md:flex">
+      <StarrySky />
       <Sidebar />
-      <div className="pb-16 md:flex-1 md:pb-0">
+      <div className="pb-24 md:min-w-0 md:flex-1 md:pb-0">
         <Outlet />
       </div>
       <BottomNavigation />

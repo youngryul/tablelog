@@ -77,7 +77,8 @@ export function MapPage() {
   }
 
   return (
-    <div className="relative h-[calc(100vh-64px)] w-full md:h-screen">
+    // 하단 내비게이션이 지도 위에 떠 있도록 레이아웃의 하단 여백(pb-24)을 상쇄한다.
+    <div className="relative -mb-24 h-[100dvh] w-full overflow-hidden md:mb-0 md:h-screen">
       <PlaceSearch results={searchResults} onResultsChange={handleResultsChange} onSelect={handleSearchSelect} />
 
       <MapView
@@ -91,6 +92,12 @@ export function MapPage() {
         searchResults={searchResults}
         activeSearchResultId={activeResult?.externalPlaceId ?? null}
         onSearchResultClick={handleSearchSelect}
+      />
+
+      {/* 지도 가장자리를 밤하늘 색으로 물들여 앱 배경과 자연스럽게 이어지게 한다. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(20,22,52,0.7)_0%,transparent_18%,transparent_78%,rgba(20,22,52,0.75)_100%)] shadow-[inset_0_0_80px_rgba(20,22,52,0.6)]"
       />
 
       <SearchResultSheet

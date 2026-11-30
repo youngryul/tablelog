@@ -1,5 +1,6 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import { Header } from '../components/layout/Header'
+import { LoadingSky } from '../components/ui/EmptySky'
 import { MemoryForm } from '../components/memory/MemoryForm'
 import { usePlaceDetail } from '../hooks/usePlaces'
 import { useCreateMemory } from '../hooks/useMemories'
@@ -13,7 +14,7 @@ export function MemoryWritePage() {
   const createMemory = useCreateMemory()
 
   if (!placeId || !place) {
-    return <p className="p-4 text-sm text-[var(--color-text-muted)]">불러오는 중...</p>
+    return <LoadingSky />
   }
 
   const handleSubmit = async (payload: CreateMemoryRequest, images: File[]) => {
@@ -28,7 +29,7 @@ export function MemoryWritePage() {
 
   return (
     <div>
-      <Header title="추억 작성" />
+      <Header title="그날을 기록해요" subtitle="한 끼의 기억이 하나의 별이 돼요" showBack />
       <MemoryForm
         placeId={placeId}
         placeName={place.name}
